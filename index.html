@@ -39,7 +39,7 @@
         </div>
 
         <!-- Timer end action options -->
-        <div id="end-action-options" class="mb-6 text-lg font-medium text-gray-700">
+        <div id="end-action-options" class="mb-8 text-lg font-medium text-gray-700">
             <h2 class="text-xl font-semibold text-center text-gray-800 mb-2">Timer End Action</h2>
             <div class="flex justify-center space-x-6">
                 <label class="flex items-center space-x-2">
@@ -49,21 +49,6 @@
                 <label class="flex items-center space-x-2">
                     <input type="radio" name="end-action" value="sound" class="form-radio h-5 w-5 text-indigo-600">
                     <span>Sound Effect</span>
-                </label>
-            </div>
-        </div>
-
-        <!-- Voice selection options -->
-        <div id="voice-options" class="mb-8 text-lg font-medium text-gray-700">
-            <h2 class="text-xl font-semibold text-center text-gray-800 mb-2">Voice Type</h2>
-            <div class="flex justify-center space-x-6">
-                <label class="flex items-center space-x-2">
-                    <input type="radio" name="voice-type" value="female" checked class="form-radio h-5 w-5 text-indigo-600">
-                    <span>Female</span>
-                </label>
-                <label class="flex items-center space-x-2">
-                    <input type="radio" name="voice-type" value="male" class="form-radio h-5 w-5 text-indigo-600">
-                    <span>Male</span>
                 </label>
             </div>
         </div>
@@ -137,31 +122,20 @@
         }
 
         /**
-         * Plays the end-of-timer message using the Web Speech API with selected voice.
+         * Plays the end-of-timer message using the Web Speech API with a female voice.
          */
         function speakMessage() {
             if ('speechSynthesis' in window) {
                 const message = "Okay students, time is up. Please finish your last thought and be ready to participate.";
                 const speech = new SpeechSynthesisUtterance(message);
                 
-                // Get the selected voice type (male or female)
-                const voiceType = document.querySelector('input[name="voice-type"]:checked').value;
                 const voices = window.speechSynthesis.getVoices();
                 let selectedVoice;
 
-                // Find a suitable voice based on the user's selection
-                if (voiceType === 'female') {
-                    // Look for a female voice, with a fallback
-                    selectedVoice = voices.find(voice => voice.name.includes('Google US English') && voice.name.includes('Female')) ||
-                                    voices.find(voice => voice.name.includes('Google UK English Female')) ||
-                                    voices.find(voice => voice.name.includes('female'));
-                } else if (voiceType === 'male') {
-                    // Look for a male voice, with a fallback
-                    selectedVoice = voices.find(voice => voice.name.includes('Google US English') && voice.name.includes('Male')) ||
-                                    voices.find(voice => voice.name.includes('Google UK English Male')) ||
-                                    voices.find(voice => voice.name.includes('male'));
-                }
-
+                // Find a suitable female voice, with a fallback
+                selectedVoice = voices.find(voice => voice.name.includes('Google UK English Female')) ||
+                                voices.find(voice => voice.name.includes('female'));
+                
                 // If a voice was found, use it; otherwise, use the system's default
                 if (selectedVoice) {
                     speech.voice = selectedVoice;
@@ -250,7 +224,6 @@
             // Hide the input and start button
             document.getElementById('timer-controls').classList.add('hidden');
             document.getElementById('end-action-options').classList.add('hidden');
-            document.getElementById('voice-options').classList.add('hidden');
             
             // Reset the timer and message display
             timerDisplayContainer.classList.remove('bg-red-500');
@@ -278,7 +251,6 @@
             messageDisplay.classList.add('opacity-0');
             document.getElementById('timer-controls').classList.remove('hidden');
             document.getElementById('end-action-options').classList.remove('hidden');
-            document.getElementById('voice-options').classList.remove('hidden');
             actionButtons.classList.add('opacity-0');
             timerDisplay.classList.remove('text-red-600');
             timerDisplay.classList.add('text-indigo-800');
